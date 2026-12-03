@@ -1,0 +1,215 @@
+15:34:29 DEBUG : Logs will be stored at 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/IDE.log'.
+15:34:32 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\ECE520_stufff\int_gen_MH\int_gen_soc_vitis\temp_xsdb_launch_script.tcl
+15:34:32 INFO  : Registering command handlers for Vitis TCF services
+15:34:32 INFO  : Platform repository initialization has completed.
+15:34:34 INFO  : XSCT server has started successfully.
+15:34:34 INFO  : plnx-install-location is set to ''
+15:34:36 INFO  : Successfully done setting XSCT server connection channel  
+15:34:36 INFO  : Successfully done query RDI_DATADIR 
+15:34:36 INFO  : Successfully done setting workspace for the tool. 
+15:35:34 INFO  : Result from executing command 'getProjects': int_gen_plat
+15:35:34 INFO  : Result from executing command 'getPlatforms': xilinx_zcu102_base_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu102_base_202310_1/xilinx_zcu102_base_202310_1.xpfm;xilinx_zcu102_base_dfx_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu102_base_dfx_202310_1/xilinx_zcu102_base_dfx_202310_1.xpfm;xilinx_zcu104_base_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu104_base_202310_1/xilinx_zcu104_base_202310_1.xpfm
+15:36:17 ERROR : (XSDB Server)rm: cannot lstat `*.o': Invalid argument
+
+15:36:17 ERROR : (XSDB Server)make: *** [Makefile:42: clean] Error 1
+
+15:36:57 INFO  : Result from executing command 'getProjects': int_gen_plat
+15:36:57 INFO  : Result from executing command 'getPlatforms': int_gen_plat|C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/int_gen_plat.xpfm;xilinx_zcu102_base_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu102_base_202310_1/xilinx_zcu102_base_202310_1.xpfm;xilinx_zcu102_base_dfx_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu102_base_dfx_202310_1/xilinx_zcu102_base_dfx_202310_1.xpfm;xilinx_zcu104_base_202310_1|C:/Xilinx/Vitis/2023.1/base_platforms/xilinx_zcu104_base_202310_1/xilinx_zcu104_base_202310_1.xpfm
+15:41:55 INFO  : Checking for BSP changes to sync application flags for project 'int_gen_app'...
+15:42:40 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:42:40 INFO  : Jtag cable 'Digilent Zybo Z7 210351BE7AB8A' is selected.
+15:42:40 INFO  : 'jtag frequency' command is executed.
+15:42:40 INFO  : Context for 'APU' is selected.
+15:42:40 INFO  : System reset is completed.
+15:42:43 INFO  : 'after 3000' command is executed.
+15:42:43 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}' command is executed.
+15:42:44 INFO  : Device configured successfully with "C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit"
+15:42:45 INFO  : Context for 'APU' is selected.
+15:42:45 INFO  : Hardware design and registers information is loaded from 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa'.
+15:42:45 INFO  : 'configparams force-mem-access 1' command is executed.
+15:42:45 INFO  : Context for 'APU' is selected.
+15:42:45 INFO  : Sourcing of 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl' is done.
+15:42:45 INFO  : 'ps7_init' command is executed.
+15:42:45 INFO  : 'ps7_post_config' command is executed.
+15:42:45 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:42:45 INFO  : The application 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:42:45 INFO  : 'configparams force-mem-access 0' command is executed.
+15:42:45 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}
+fpga -file C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:42:45 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:42:45 INFO  : 'con' command is executed.
+15:42:45 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:42:45 INFO  : Launch script is exported to file 'C:\ECE520_stufff\int_gen_MH\int_gen_soc_vitis\int_gen_app_system\_ide\scripts\debugger_int_gen_app-default.tcl'
+15:44:10 INFO  : Checking for BSP changes to sync application flags for project 'int_gen_app'...
+15:45:52 INFO  : Checking for BSP changes to sync application flags for project 'int_gen_app'...
+15:46:27 INFO  : Disconnected from the channel tcfchan#2.
+15:46:28 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:46:28 INFO  : Jtag cable 'Digilent Zybo Z7 210351BE7AB8A' is selected.
+15:46:28 ERROR : port closed
+15:46:28 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+----------------End of Script----------------
+
+15:46:28 ERROR : port closed
+15:46:48 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:46:48 INFO  : Jtag cable 'Digilent Zybo Z7 210351BE7AB8A' is selected.
+15:46:48 INFO  : 'jtag frequency' command is executed.
+15:46:48 INFO  : Context for 'APU' is selected.
+15:46:48 INFO  : System reset is completed.
+15:46:51 INFO  : 'after 3000' command is executed.
+15:46:52 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}' command is executed.
+15:46:53 INFO  : Device configured successfully with "C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit"
+15:46:53 INFO  : Context for 'APU' is selected.
+15:46:53 INFO  : Hardware design and registers information is loaded from 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa'.
+15:46:53 INFO  : 'configparams force-mem-access 1' command is executed.
+15:46:53 INFO  : Context for 'APU' is selected.
+15:46:53 INFO  : Sourcing of 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl' is done.
+15:46:53 INFO  : 'ps7_init' command is executed.
+15:46:53 INFO  : 'ps7_post_config' command is executed.
+15:46:53 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:46:53 INFO  : The application 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:46:53 INFO  : 'configparams force-mem-access 0' command is executed.
+15:46:53 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}
+fpga -file C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:46:53 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:46:53 INFO  : 'con' command is executed.
+15:46:53 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:46:53 INFO  : Launch script is exported to file 'C:\ECE520_stufff\int_gen_MH\int_gen_soc_vitis\int_gen_app_system\_ide\scripts\debugger_int_gen_app-default.tcl'
+16:01:08 INFO  : Checking for BSP changes to sync application flags for project 'int_gen_app'...
+16:01:32 INFO  : Disconnected from the channel tcfchan#3.
+16:01:33 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+16:01:33 INFO  : Jtag cable 'Digilent Zybo Z7 210351BE7AB8A' is selected.
+16:01:33 INFO  : 'jtag frequency' command is executed.
+16:01:33 INFO  : Context for 'APU' is selected.
+16:01:33 INFO  : System reset is completed.
+16:01:36 INFO  : 'after 3000' command is executed.
+16:01:36 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}' command is executed.
+16:01:37 INFO  : Device configured successfully with "C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit"
+16:01:37 INFO  : Context for 'APU' is selected.
+16:01:37 INFO  : Hardware design and registers information is loaded from 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa'.
+16:01:37 INFO  : 'configparams force-mem-access 1' command is executed.
+16:01:37 INFO  : Context for 'APU' is selected.
+16:01:37 INFO  : Sourcing of 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl' is done.
+16:01:37 INFO  : 'ps7_init' command is executed.
+16:01:37 INFO  : 'ps7_post_config' command is executed.
+16:01:37 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:01:37 INFO  : The application 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+16:01:37 INFO  : 'configparams force-mem-access 0' command is executed.
+16:01:37 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}
+fpga -file C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:01:37 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:01:37 INFO  : 'con' command is executed.
+16:01:37 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+16:01:37 INFO  : Launch script is exported to file 'C:\ECE520_stufff\int_gen_MH\int_gen_soc_vitis\int_gen_app_system\_ide\scripts\debugger_int_gen_app-default.tcl'
+16:08:34 INFO  : No changes in MSS file content so sources will not be generated.
+16:08:47 INFO  : No changes in MSS file content so sources will not be generated.
+16:09:51 INFO  : Checking for BSP changes to sync application flags for project 'int_gen_app'...
+16:10:09 INFO  : Disconnected from the channel tcfchan#5.
+16:10:10 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+16:10:10 INFO  : Jtag cable 'Digilent Zybo Z7 210351BE7AB8A' is selected.
+16:10:10 INFO  : 'jtag frequency' command is executed.
+16:10:12 INFO  : Context for 'APU' is selected.
+16:10:12 INFO  : System reset is completed.
+16:10:15 INFO  : 'after 3000' command is executed.
+16:10:15 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}' command is executed.
+16:10:16 INFO  : Device configured successfully with "C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit"
+16:10:16 INFO  : Context for 'APU' is selected.
+16:10:16 INFO  : Hardware design and registers information is loaded from 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa'.
+16:10:16 INFO  : 'configparams force-mem-access 1' command is executed.
+16:10:16 INFO  : Context for 'APU' is selected.
+16:10:16 INFO  : Sourcing of 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl' is done.
+16:10:16 INFO  : 'ps7_init' command is executed.
+16:10:16 INFO  : 'ps7_post_config' command is executed.
+16:10:16 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:10:16 INFO  : The application 'C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+16:10:16 INFO  : 'configparams force-mem-access 0' command is executed.
+16:10:16 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zybo Z7 210351BE7AB8A" && level==0 && jtag_device_ctx=="jsn-Zybo Z7-210351BE7AB8A-13722093-0"}
+fpga -file C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/bitstream/int_gen_bd_MH_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_plat/export/int_gen_plat/hw/int_gen_bd_MH_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/ECE520_stufff/int_gen_MH/int_gen_soc_vitis/int_gen_app/Debug/int_gen_app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:10:17 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:10:17 INFO  : 'con' command is executed.
+16:10:17 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+16:10:17 INFO  : Launch script is exported to file 'C:\ECE520_stufff\int_gen_MH\int_gen_soc_vitis\int_gen_app_system\_ide\scripts\debugger_int_gen_app-default.tcl'
